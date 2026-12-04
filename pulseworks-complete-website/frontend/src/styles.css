@@ -211,3 +211,58 @@ button,a{-webkit-tap-highlight-color:transparent}
 .race-project-card dt{color:#8a8b86;font-size:8px;font-weight:700;letter-spacing:.1em}
 .race-project-card dd{margin:0;font-size:11px}
 @media(max-width:650px){.brand-mark{width:62px;height:36px;flex-basis:62px}.site-footer .brand-mark{width:58px;height:32px;flex-basis:58px}.hero-car-background{right:-15%;width:80%;opacity:.12}.management-grid,.race-project-grid{grid-template-columns:1fr}.management-form{padding:17px}}
+.api-alert{width:min(1120px,calc(100% - 56px));margin:16px auto;padding:12px 14px;border:1px solid #d5aaa6;background:#fff2f0;color:#7d302b;font-size:12px;line-height:1.5}
+@media(max-width:650px){.api-alert{width:calc(100% - 36px)}}
+.account-name{max-width:140px;overflow:hidden;color:#e0e0dd;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.telemetry-card,.pulseai-card{margin-bottom:18px}
+.live-indicator{display:inline-flex;align-items:center;gap:7px;color:#777873;font-size:8px;font-weight:700;letter-spacing:.08em}
+.live-indicator i{width:7px;height:7px;border-radius:50%;background:#20a263;box-shadow:0 0 0 3px rgb(32 162 99 / 12%)}
+.telemetry-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:17px}
+.telemetry-toolbar label{color:#555;font-size:10px;font-weight:700}
+.telemetry-toolbar select{min-height:34px;padding:7px 10px;border:1px solid #d9d8d4;border-radius:3px;background:#fff;color:#20211f;font-size:11px}
+.telemetry-meta{margin-left:auto;color:#a7352f;font-size:9px;font-weight:700;letter-spacing:.06em}
+.telemetry-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.telemetry-grid article{min-height:87px;display:grid;align-content:space-between;padding:13px;border:1px solid #e1e0dd;background:#fafaf9}
+.telemetry-grid article>span{color:#81827d;font-size:8px;font-weight:700;letter-spacing:.09em}
+.telemetry-grid article>strong{font-size:21px;letter-spacing:-.04em}
+.telemetry-grid article>strong small{color:#777873;font-size:9px;font-weight:500;letter-spacing:0}
+.telemetry-grid article>strong.telemetry-stage{font-size:13px}
+.telemetry-updated{margin:12px 0 0;color:#888984;font-size:9px;text-align:right}
+.pulseai-description{margin:0 0 15px;color:#6f706c;font-size:11px;line-height:1.6}
+.pulseai-conversation{display:grid;gap:10px;max-height:360px;overflow-y:auto;margin:14px 0;padding:14px;border:1px solid #e1e0dd;background:#fafaf9}
+.pulseai-empty,.pulseai-thinking{margin:0;color:#777873;font-size:11px;line-height:1.6}
+.pulseai-message{width:fit-content;max-width:85%;padding:10px 12px;border:1px solid #e1e0dd;background:#fff}
+.pulseai-message>span{display:block;margin-bottom:4px;color:#777873;font-size:9px;font-weight:700}
+.pulseai-message p{margin:0;color:#292a28;font-size:11px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.pulseai-message-user{justify-self:end;border-color:#292a28;background:#292a28}
+.pulseai-message-user>span,.pulseai-message-user p{color:#fff}
+.pulseai-form{display:flex;gap:9px}
+.pulseai-form input{flex:1;min-width:0;min-height:42px;padding:10px 12px;border:1px solid #d9d8d4;border-radius:3px;background:#fff;font-size:11px}
+.pulseai-form input:disabled{background:#f5f5f3}
+.race-error{margin:0 0 14px;padding:10px 12px;border:1px solid #d5aaa6;background:#fff2f0;color:#7d302b;font-size:11px;line-height:1.5}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+.task-status-control select{min-height:32px;padding:4px 8px;border:1px solid #d9d8d4;border-radius:3px;background:#fff;color:#20211f;font-size:10px}
+.row-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.row-action-button{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:4px 9px;border:1px solid #d6d5d1;border-radius:3px;background:#fff;color:#282926;font-size:10px;font-weight:650;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.row-action-button:hover{background:#eeedea;border-color:#191a1b}
+.row-action-button:disabled{opacity:.6;cursor:wait}
+.row-action-danger{border-color:#e4c4c1;color:#9b4038}
+.row-action-danger:hover{border-color:#a7352f;background:#fff2f0;color:#7d302b}
+.management-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.race-project-card .card-heading{padding-bottom:6px}
+.project-image-field input[type=file]{min-height:40px;padding:8px;font-size:10px}
+.project-image-preview{display:block;width:min(100%,520px);max-height:260px;object-fit:cover;border:1px solid #d6d5d1}
+.race-project-image{display:block;width:100%;aspect-ratio:16/9;margin-bottom:15px;object-fit:cover;background:#f0f0ee}
+.employee-directory{margin:27px 0}
+.employee-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.employee-profile-card{min-height:74px;display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #d6d5d1;background:#fff}
+.employee-profile-avatar{width:44px;height:44px;flex:0 0 44px;border-radius:50%;object-fit:cover}
+.employee-profile-placeholder{display:grid;place-items:center;border:1px solid #d6d5d1;background:#f5f5f3;color:#555;font-size:12px;font-weight:700}
+.employee-profile-info{display:grid;gap:4px;flex:1;min-width:0}
+.employee-profile-info strong{font-size:11px}
+.employee-profile-info span,.employee-profile-error{color:#777873;font-size:9px}
+.employee-photo-button{position:relative;overflow:hidden;white-space:nowrap}
+.employee-photo-button input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.employee-profile-error{flex-basis:100%;color:#9b4038}
+@media(max-width:650px){.account-name{display:none}.telemetry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.telemetry-meta{width:100%;margin-left:0}.pulseai-form{align-items:stretch;flex-direction:column}.pulseai-form .button{align-self:flex-start}.live-indicator{font-size:7px}.task-row{flex-wrap:wrap;padding:12px 0}.team-card{flex-wrap:wrap}}
+@media(max-width:650px){.employee-profile-grid{grid-template-columns:1fr}.employee-profile-card{flex-wrap:wrap}}
