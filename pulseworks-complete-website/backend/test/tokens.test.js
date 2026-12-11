@@ -1,7 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
-import { signAuthToken, verifyAuthToken } from "../security/tokens.js";
+import {
+  clearAuthCookie,
+  setAuthCookie,
+  signAuthToken,
+  verifyAuthToken,
+} from "../security/tokens.js";
 
 const userId = "507f1f77bcf86cd799439011";
 const secret = "a-private-test-secret-with-at-least-32-bytes";
@@ -32,4 +37,24 @@ test("JWT verification rejects malformed claims", () => {
 
   assert.equal(verifyAuthToken(`${signingInput}.${signature}`, secret, now), null);
   assert.equal(verifyAuthToken("not-a-jwt", secret, now), null);
+});
+
+test("production auth cookies support cross-origin frontend requests securely", () => {
+  const originalNodeEnv = process.env.NODE_ENV;
+  const headers = {};
+  const response = { setHeader: (name, value) => { headers[name] = value; } };
+  process.env.NODE_ENV = "production";
+
+  try {
+    setAuthCookie(response, "token");
+    assert.match(headers["Set-Cookie"], /HttpOnly; SameSite=None;/);
+    assert.match(headers["Set-Cookie"], /; Secure$/);
+
+    clearAuthCookie(response);
+    assert.match(headers["Set-Cookie"], /HttpOnly; SameSite=None;/);
+    assert.match(headers["Set-Cookie"], /Max-Age=0; Secure$/);
+  } finally {
+    if (originalNodeEnv === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = originalNodeEnv;
+  }
 });

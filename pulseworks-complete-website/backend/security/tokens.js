@@ -82,16 +82,20 @@ function readAuthToken(request) {
 }
 
 export function setAuthCookie(response, token) {
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+  const production = process.env.NODE_ENV === "production";
+  const secure = production ? "; Secure" : "";
+  const sameSite = production ? "None" : "Lax";
   response.setHeader(
     "Set-Cookie",
-    `${COOKIE_NAME}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${TOKEN_DURATION_SECONDS}${secure}`,
+    `${COOKIE_NAME}=${token}; HttpOnly; SameSite=${sameSite}; Path=/; Max-Age=${TOKEN_DURATION_SECONDS}${secure}`,
   );
 }
 
 export function clearAuthCookie(response) {
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
-  response.setHeader("Set-Cookie", `${COOKIE_NAME}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0${secure}`);
+  const production = process.env.NODE_ENV === "production";
+  const secure = production ? "; Secure" : "";
+  const sameSite = production ? "None" : "Lax";
+  response.setHeader("Set-Cookie", `${COOKIE_NAME}=; HttpOnly; SameSite=${sameSite}; Path=/; Max-Age=0${secure}`);
 }
 
 export function setUserAuthCookie(user, response) {
